@@ -1,34 +1,33 @@
 {% set name = "preliz" %}
 {% set version = "0.25.0" %}
-{% set python_min = "3.12" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name.replace('-', '_') }}-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: 1eb425dfcf38724d817bf4e140ef1af9975a5e8e7906c2c1c3b339e3f26d9f20
 
 build:
-  noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
   number: 0
+  skip: true  # [py<312]
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
-    - pip >=21.3
-    - python {{ python_min }}
-    - flit
-    - setuptools
+    - python
+    - pip
+    - flit-core >=3.4,<4
   run:
+    - python
     - arviz-stats >=1.1.0,<2.0.0
     - matplotlib-base >=3.9
     - numba >=0.62
     - numpy >=2.0
     - pytensor-distributions >=0.1.2
-    - python >={{ python_min }}
     - scipy >=1.12
+
 test:
   imports:
     - preliz
@@ -36,14 +35,18 @@ test:
     - pip check
   requires:
     - pip
-    - python {{ python_min }}
 
 about:
   home: https://github.com/arviz-devs/preliz
   summary: The place for all your prior elicitation needs.
+  description: |
+    Preliz provides tools for exploring and eliciting probability distributions,
+    with integrations for the ArviZ and PyMC ecosystems.
   license: Apache-2.0
+  license_family: Apache
   license_file: LICENSE
   doc_url: https://preliz.readthedocs.io/
+  dev_url: https://github.com/arviz-devs/preliz
 
 extra:
   recipe-maintainers:
