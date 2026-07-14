@@ -1,5 +1,5 @@
 {% set name = "preliz" %}
-{% set version = "0.25.0" %}
+{% set version = "0.27.1" %}
 
 package:
   name: {{ name }}
@@ -7,17 +7,17 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 1eb425dfcf38724d817bf4e140ef1af9975a5e8e7906c2c1c3b339e3f26d9f20
+  sha256: 1ee8a21493ee9d3d6c1876e40b9f39874fe2191c8a4e6e9e33cb07b56af90ff3
 
 build:
-  number: 1
-  skip: true  # [py<312]
+  number: 0
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  skip: true  # [py<312]
 
 requirements:
   host:
-    - python
     - pip
+    - python
     - flit-core >=3.4,<4
   run:
     - python
@@ -25,8 +25,10 @@ requirements:
     - matplotlib-base >=3.9
     - numba >=0.62
     - numpy >=2.0
-    - pytensor-distributions >=0.1.2
+    - pytensor-distributions >=0.2.0,<0.3.0
     - scipy >=1.12
+  run_constrained:
+    - nbclient >=0.2
 
 test:
   imports:
