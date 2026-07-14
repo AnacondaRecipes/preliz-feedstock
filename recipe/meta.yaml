@@ -2,7 +2,7 @@
 {% set version = "0.25.0" %}
 
 package:
-  name: {{ name|lower }}
+  name: {{ name }}
   version: {{ version }}
 
 source:
@@ -10,7 +10,7 @@ source:
   sha256: 1eb425dfcf38724d817bf4e140ef1af9975a5e8e7906c2c1c3b339e3f26d9f20
 
 build:
-  number: 0
+  number: 1
   skip: true  # [py<312]
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
@@ -45,7 +45,7 @@ about:
   license: Apache-2.0
   license_family: Apache
   license_file: LICENSE
-  doc_url: https://preliz.readthedocs.io/
+  doc_url: https://preliz.readthedocs.io
   dev_url: https://github.com/arviz-devs/preliz
 
 extra:
